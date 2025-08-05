@@ -5,6 +5,25 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Home, Building, FileText, Users, BookOpen, Trophy, Briefcase, Bot, LayoutDashboard, Sparkles } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
+// Preload functions for route components
+const preloadRoutes = {
+  jobs: () => import('../pages/Jobs'),
+  careers: () => import('../pages/Careers'),
+  'elite-programs': () => import('../pages/ElitePrograms'),
+  scholarships: () => import('../pages/Scholarships'),
+  'resume-builder': () => import('../pages/ResumeBuilder'),
+  'tech-blog': () => import('../pages/TechBlog'),
+  exams: () => import('../pages/Exams'),
+  'ai-coach': () => import('../pages/AICoach'),
+  dashboard: () => import('../pages/Dashboard'),
+} as const;
+
+const handlePreload = (route: keyof typeof preloadRoutes) => {
+  preloadRoutes[route]().catch(() => {
+    // Silently handle preload errors
+  });
+};
+
 const MobileNavigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();

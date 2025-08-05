@@ -2,8 +2,43 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
-import { Home, Building, FileText, Users, BookOpen, Trophy, Briefcase, Bot, LayoutDashboard, Sparkles } from 'lucide-react';
+import { 
+  Home, 
+  Building, 
+  FileText, 
+  Users, 
+  BookOpen, 
+  Trophy, 
+  Briefcase, 
+  Bot, 
+  LayoutDashboard, 
+  Sparkles,
+  User,
+  PenTool,
+  GraduationCap
+} from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+import ThemeToggle from './ThemeToggle';
+
+// Preload functions for route components
+const preloadRoutes = {
+  jobs: () => import('../pages/Jobs'),
+  careers: () => import('../pages/Careers'),
+  'elite-programs': () => import('../pages/ElitePrograms'),
+  scholarships: () => import('../pages/Scholarships'),
+  'resume-builder': () => import('../pages/ResumeBuilder'),
+  'tech-blog': () => import('../pages/TechBlog'),
+  exams: () => import('../pages/Exams'),
+  'ai-coach': () => import('../pages/AICoach'),
+  dashboard: () => import('../pages/Dashboard'),
+} as const;
+
+const handlePreload = (route: keyof typeof preloadRoutes) => {
+  preloadRoutes[route]().catch(() => {
+    // Silently handle preload errors
+  });
+};
 
 const DesktopNavigation = () => {
   const location = useLocation();
